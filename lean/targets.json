@@ -24,6 +24,30 @@
           "value": "这项猜想在固定阶数与圈秩的图类中，同时限制每个互补缩减 Sombor 指数最大化图的最小顶点度和最大顶点度。"
         }
       },
+      "review": {
+        "boundary_cases": "Cyclomatic number two is included, equality at the order threshold is excluded, and index ties are included. The conditions imply at least six vertices. The extremal degree witnesses may coincide.",
+        "correspondence": {
+          "conclusion": "Each maximizing graph has a smallest degree of two or three and a largest degree of two or three. Lean names witnesses for both extrema and imposes the two claims together.",
+          "correspondence": "Labeling vertices preserves order, degrees, adjacency, feasible edge deletions, and the index. Comparisons on the label set therefore cover all isomorphism types of the specified finite graph class.",
+          "definitions": "Printed page 109 defines CDSO as the unscaled sum of degree ratios over unordered edges. Printed page 115 defines cyclomatic number by the minimum number of edges removed to obtain an acyclic graph.",
+          "hypotheses": "Both parameters are natural numbers. The cyclomatic number is at least two and the order is strictly greater than five times one less than the cyclomatic number. The maximizing graph and each comparator are connected simple graphs of the fixed order and cyclomatic number.",
+          "reviewer": "site-review-6PoyGD-nyZ6MoKi2d1IigVpG2jDyg97gTRDk1AWsdB0",
+          "scope": "The five journal authors propose the two degree constraints jointly in the CDSO branch. The separately paired HSO assertion and the earlier conjecture about universal vertices have their own claims.",
+          "source_statement": "Conjecture 4.2 on printed page 115 pairs CDSO maximization with HSO minimization. The frozen question and Lean proposition express the full CDSO assertion in the positive direction."
+        },
+        "dependencies": "The proposition uses only Mathlib notions of simple graphs, finite unordered edges, vertex degree, edge deletion, acyclicity, natural-number infimum, and real arithmetic. The journal provides definitions and the conjecture.",
+        "domains": "The parameters and degrees are natural numbers, the vertices are represented by a finite label set of the stated order, and the index takes real values.",
+        "evidence": {
+          "audit_sha256": "df1d0f110c4c28ab65ffa6dad5aeb40ee594811f6a1b8d01098cf8c8c67015ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8a2219d4deeed4fb23244363f964b30badbf8117075ffe07250910f99590f19"
+        },
+        "nonvacuity": "At order six and cyclomatic number two a six-cycle with two distinct chords is an admissible connected simple graph. The comparison class is finite and nonempty at those parameters, so a maximum is attained.",
+        "preparer": "site-publication-700dc176c392a4c50b2efe6bdf66cd0f665eab77",
+        "reviewer": "site-review-6PoyGD-nyZ6MoKi2d1IigVpG2jDyg97gTRDk1AWsdB0",
+        "source_sha256": "96b24675bbde8ede5face85cf3f81c52889b20f420011db440ef309f183230b9",
+        "target_digest": "7715825159a9b3df0b4170d9e0565baf168a3c24bbf79439fc09ccbc0f9dc29a"
+      },
       "source": {
         "authors": [
           "Abeer M. Albalahi",
@@ -38,7 +62,7 @@
         "revision": "700dc176c392a4c50b2efe6bdf66cd0f665eab77",
         "sha256": "96b24675bbde8ede5face85cf3f81c52889b20f420011db440ef309f183230b9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7715825159a9b3df0b4170d9e0565baf168a3c24bbf79439fc09ccbc0f9dc29a"
     }
   }

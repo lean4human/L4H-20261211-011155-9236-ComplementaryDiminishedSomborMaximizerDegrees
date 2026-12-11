@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple graph $G$, let $d_G(v)$ be the degree of a vertex $v$ and let $E(G)$ be the set of unordered edges. The complementary diminished Sombor index is\n$$\n\\operatorname{CDSO}(G)=\\sum_{\\{u,v\\}\\in E(G)}\n  \\frac{\\sqrt{d_G(u)^2+d_G(v)^2}}{\\max\\{d_G(u),d_G(v)\\}}.\n$$",
+      "id": "index-definition",
+      "lean_fragment": "let cdso {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℝ :=\n    Finset.sum G.edgeFinset fun e =>\n      Sym2.lift\n        ⟨fun u v =>\n            Real.sqrt ((G.degree u : ℝ) ^ 2 + (G.degree v : ℝ) ^ 2) /\n              max (G.degree u : ℝ) (G.degree v : ℝ),\n          fun u v => by\n            dsimp\n            rw [add_comm, max_comm]⟩ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cyclomatic number of $G$ is the minimum number of edges that must be removed to make it acyclic.",
+      "id": "cyclomatic-number",
+      "lean_fragment": "let cyclomaticNumber {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℕ :=\n    sInf {k : ℕ | ∃ s : Finset (Sym2 (Fin n)),\n      s ⊆ G.edgeFinset ∧ s.card = k ∧ (G.deleteEdges s).IsAcyclic}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $n$ and $\\ell$ are natural numbers with $\\ell\\ge 2$ and $n>5(\\ell-1)$.",
+      "id": "parameter-bounds",
+      "lean_fragment": "∀ (n ℓ : ℕ), 2 ≤ ℓ → 5 * (ℓ - 1) < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $G$ is finite, simple and connected, has $n$ vertices, and has cyclomatic number $\\ell$.",
+      "id": "connected-graph-class",
+      "lean_fragment": "∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n      G.Connected → cyclomaticNumber G = ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite connected simple graph $H$ on $n$ vertices of cyclomatic number $\\ell$, require $\\operatorname{CDSO}(H)\\le\\operatorname{CDSO}(G)$. This condition includes all tied maximizers.",
+      "id": "maximization",
+      "lean_fragment": "(∀ (H : SimpleGraph (Fin n)) [DecidableRel H.Adj],\n        H.Connected → cyclomaticNumber H = ℓ → cdso H ≤ cdso G) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "have both its minimum degree $\\delta(G)$ and its maximum degree $\\Delta(G)$ in $\\{2,3\\}$?",
+      "id": "degree-conjunction",
+      "lean_fragment": "∃ lo hi : Fin n,\n        ((G.degree lo = 2 ∨ G.degree lo = 3) ∧\n          (∀ v : Fin n, G.degree lo ≤ G.degree v)) ∧\n        ((G.degree hi = 2 ∨ G.degree hi = 3) ∧\n          (∀ v : Fin n, G.degree v ≤ G.degree hi))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-700dc176c392a4c50b2efe6bdf66cd0f665eab77",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complementary diminished Sombor maximization branch. It compares each connected simple graph with all connected simple graphs of the same order and cyclomatic number and requires both degree restrictions for every maximizer, including ties.",
+      "credit": "Abeer M. Albalahi, Shibsankar Das, Akbar Ali, Jayjit Barman, and Amjad E. Hamza jointly posed this branch in Conjecture 4.2 on page 115 of their 2025 article in Discrete Mathematics Letters.",
+      "motivation": "The conjecture asks whether the smallest and largest degrees of every graph maximizing the complementary diminished Sombor index are each two or three. It fixes the order and cyclomatic number, requires a cyclomatic number of at least two, and requires the order to exceed five times one less than the cyclomatic number.",
+      "statement": "For a finite simple graph $G$, let $d_G(v)$ be the degree of a vertex $v$ and let $E(G)$ be the set of unordered edges. The complementary diminished Sombor index is\n$$\n\\operatorname{CDSO}(G)=\\sum_{\\{u,v\\}\\in E(G)}\n  \\frac{\\sqrt{d_G(u)^2+d_G(v)^2}}{\\max\\{d_G(u),d_G(v)\\}}.\n$$\nThe cyclomatic number of $G$ is the minimum number of edges that must be removed to make it acyclic.\n\nFor each order $n$ and cyclomatic number $\\ell$ with $\\ell\\ge 2$ and $n>5(\\ell-1)$, must every connected graph $G$ that maximizes $\\operatorname{CDSO}$ among all connected simple graphs of that order and cyclomatic number have both its minimum degree $\\delta(G)$ and its maximum degree $\\Delta(G)$ in $\\{2,3\\}$?",
+      "title": "Minimum and maximum degrees of complementary diminished Sombor index maximizers"
+    },
+    "zh": {
+      "contribution": "目标形式化猜想中互补缩减 Sombor 指数最大化的分支。比较范围是同阶同圈秩的全体连通简单图，结论同时约束每张最大化图的两个极端度数，涵盖所有并列情形。",
+      "credit": "Abeer M. Albalahi、Shibsankar Das、Akbar Ali、Jayjit Barman 与 Amjad E. Hamza 在二零二五年发表于 Discrete Mathematics Letters 的论文第 115 页共同提出猜想 4.2，本题取其中的互补缩减 Sombor 指数最大化分支。",
+      "motivation": "原猜想考察互补缩减 Sombor 指数是否迫使每张最大化图的最小度和最大度分别取二或三。比较时固定阶数和圈秩，圈秩至少为二，阶数严格大于圈秩减一的五倍。",
+      "statement": "对有限简单图 $G$，记 $d_G(v)$ 为顶点 $v$ 在 $G$ 中的度，$E(G)$ 为无向边集。互补缩减 Sombor 指数定义为\n$$\n\\operatorname{CDSO}(G)=\\sum_{\\{u,v\\}\\in E(G)}\n  \\frac{\\sqrt{d_G(u)^2+d_G(v)^2}}{\\max\\{d_G(u),d_G(v)\\}}.\n$$\n图 $G$ 的圈秩是使它无圈所需删除的最少边数。\n\n对每一组满足 $\\ell\\ge 2$ 和 $n>5(\\ell-1)$ 的阶数 $n$ 与圈秩 $\\ell$，若连通图 $G$ 在这个固定阶数、固定圈秩的所有连通简单图中使 $\\operatorname{CDSO}$ 最大，那么它的最小度 $\\delta(G)$ 和最大度 $\\Delta(G)$ 是否都属于 $\\{2,3\\}$？",
+      "title": "互补缩减 Sombor 指数最大化图的最小度与最大度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011155-9236-ComplementaryDiminishedSomborMaximizerDegrees",
+  "review_scope": {
+    "boundary_cases": "Cyclomatic number two is included, equality at the order threshold is excluded, and index ties are included. The conditions imply at least six vertices. The extremal degree witnesses may coincide.",
+    "correspondence": {
+      "conclusion": "Each maximizing graph has a smallest degree of two or three and a largest degree of two or three. Lean names witnesses for both extrema and imposes the two claims together.",
+      "correspondence": "Labeling vertices preserves order, degrees, adjacency, feasible edge deletions, and the index. Comparisons on the label set therefore cover all isomorphism types of the specified finite graph class.",
+      "definitions": "Printed page 109 defines CDSO as the unscaled sum of degree ratios over unordered edges. Printed page 115 defines cyclomatic number by the minimum number of edges removed to obtain an acyclic graph.",
+      "hypotheses": "Both parameters are natural numbers. The cyclomatic number is at least two and the order is strictly greater than five times one less than the cyclomatic number. The maximizing graph and each comparator are connected simple graphs of the fixed order and cyclomatic number.",
+      "reviewer": "site-review-6PoyGD-nyZ6MoKi2d1IigVpG2jDyg97gTRDk1AWsdB0",
+      "scope": "The five journal authors propose the two degree constraints jointly in the CDSO branch. The separately paired HSO assertion and the earlier conjecture about universal vertices have their own claims.",
+      "source_statement": "Conjecture 4.2 on printed page 115 pairs CDSO maximization with HSO minimization. The frozen question and Lean proposition express the full CDSO assertion in the positive direction."
+    },
+    "dependencies": "The proposition uses only Mathlib notions of simple graphs, finite unordered edges, vertex degree, edge deletion, acyclicity, natural-number infimum, and real arithmetic. The journal provides definitions and the conjecture.",
+    "domains": "The parameters and degrees are natural numbers, the vertices are represented by a finite label set of the stated order, and the index takes real values.",
+    "nonvacuity": "At order six and cyclomatic number two a six-cycle with two distinct chords is an admissible connected simple graph. The comparison class is finite and nonempty at those parameters, so a maximum is attained.",
+    "preparer": "site-publication-700dc176c392a4c50b2efe6bdf66cd0f665eab77",
+    "reviewer": "site-review-6PoyGD-nyZ6MoKi2d1IigVpG2jDyg97gTRDk1AWsdB0",
+    "source_sha256": "96b24675bbde8ede5face85cf3f81c52889b20f420011db440ef309f183230b9",
+    "target_digest": "7715825159a9b3df0b4170d9e0565baf168a3c24bbf79439fc09ccbc0f9dc29a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abeer M. Albalahi",
+      "Shibsankar Das",
+      "Akbar Ali",
+      "Jayjit Barman",
+      "Amjad E. Hamza"
+    ],
+    "locator": "Section 4, Conjecture 4.2, the complementary diminished Sombor index maximization branch, page 115.",
+    "path": "README.md",
+    "prior_credit": "The five authors jointly proposed the degree assertion as part of Conjecture 4.2 in their 2025 paper.",
+    "revision": "700dc176c392a4c50b2efe6bdf66cd0f665eab77",
+    "sha256": "96b24675bbde8ede5face85cf3f81c52889b20f420011db440ef309f183230b9"
+  },
+  "source_digest": "96b24675bbde8ede5face85cf3f81c52889b20f420011db440ef309f183230b9",
+  "sources": {
+    "README.md": {
+      "sha256": "96b24675bbde8ede5face85cf3f81c52889b20f420011db440ef309f183230b9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let cdso {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℝ :=\n    Finset.sum G.edgeFinset fun e =>\n      Sym2.lift\n        ⟨fun u v =>\n            Real.sqrt ((G.degree u : ℝ) ^ 2 + (G.degree v : ℝ) ^ 2) /\n              max (G.degree u : ℝ) (G.degree v : ℝ),\n          fun u v => by\n            dsimp\n            rw [add_comm, max_comm]⟩ e\n  let cyclomaticNumber {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℕ :=\n    sInf {k : ℕ | ∃ s : Finset (Sym2 (Fin n)),\n      s ⊆ G.edgeFinset ∧ s.card = k ∧ (G.deleteEdges s).IsAcyclic}\n  ∀ (n ℓ : ℕ), 2 ≤ ℓ → 5 * (ℓ - 1) < n →\n    ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n      G.Connected → cyclomaticNumber G = ℓ →\n      (∀ (H : SimpleGraph (Fin n)) [DecidableRel H.Adj],\n        H.Connected → cyclomaticNumber H = ℓ → cdso H ≤ cdso G) →\n      ∃ lo hi : Fin n,\n        ((G.degree lo = 2 ∨ G.degree lo = 3) ∧\n          (∀ v : Fin n, G.degree lo ≤ G.degree v)) ∧\n        ((G.degree hi = 2 ∨ G.degree hi = 3) ∧\n          (∀ v : Fin n, G.degree v ≤ G.degree hi))\n",
+    "state": "preparing",
+    "target_digest": "7715825159a9b3df0b4170d9e0565baf168a3c24bbf79439fc09ccbc0f9dc29a"
+  },
+  "target_id": "proposition"
+}

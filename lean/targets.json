@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011155-9236-ComplementaryDiminishedSomborMaximizerDegrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$, let $d_G(v)$ be the degree of a vertex $v$ and let $E(G)$ be the set of unordered edges. The complementary diminished Sombor index is\n$$\n\\operatorname{CDSO}(G)=\\sum_{\\{u,v\\}\\in E(G)}\n  \\frac{\\sqrt{d_G(u)^2+d_G(v)^2}}{\\max\\{d_G(u),d_G(v)\\}}.\n$$\nThe cyclomatic number of $G$ is the minimum number of edges that must be removed to make it acyclic.\n\nFor each order $n$ and cyclomatic number $\\ell$ with $\\ell\\ge 2$ and $n>5(\\ell-1)$, must every connected graph $G$ that maximizes $\\operatorname{CDSO}$ among all connected simple graphs of that order and cyclomatic number have both its minimum degree $\\delta(G)$ and its maximum degree $\\Delta(G)$ in $\\{2,3\\}$?",
+          "title": "Minimum and maximum degrees of complementary diminished Sombor index maximizers",
+          "value": "The conjecture proposes a simultaneous restriction on the smallest and largest vertex degrees of every graph that maximizes the complementary diminished Sombor index at a fixed order and cyclomatic number."
+        },
+        "zh": {
+          "statement": "对有限简单图 $G$，记 $d_G(v)$ 为顶点 $v$ 在 $G$ 中的度，$E(G)$ 为无向边集。互补缩减 Sombor 指数定义为\n$$\n\\operatorname{CDSO}(G)=\\sum_{\\{u,v\\}\\in E(G)}\n  \\frac{\\sqrt{d_G(u)^2+d_G(v)^2}}{\\max\\{d_G(u),d_G(v)\\}}.\n$$\n图 $G$ 的圈秩是使它无圈所需删除的最少边数。\n\n对每一组满足 $\\ell\\ge 2$ 和 $n>5(\\ell-1)$ 的阶数 $n$ 与圈秩 $\\ell$，若连通图 $G$ 在这个固定阶数、固定圈秩的所有连通简单图中使 $\\operatorname{CDSO}$ 最大，那么它的最小度 $\\delta(G)$ 和最大度 $\\Delta(G)$ 是否都属于 $\\{2,3\\}$？",
+          "title": "互补缩减 Sombor 指数最大化图的最小度与最大度",
+          "value": "这项猜想在固定阶数与圈秩的图类中，同时限制每个互补缩减 Sombor 指数最大化图的最小顶点度和最大顶点度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abeer M. Albalahi",
+          "Shibsankar Das",
+          "Akbar Ali",
+          "Jayjit Barman",
+          "Amjad E. Hamza"
+        ],
+        "locator": "Section 4, Conjecture 4.2, the complementary diminished Sombor index maximization branch, page 115.",
+        "path": "README.md",
+        "prior_credit": "The five authors jointly proposed the degree assertion as part of Conjecture 4.2 in their 2025 paper.",
+        "revision": "700dc176c392a4c50b2efe6bdf66cd0f665eab77",
+        "sha256": "96b24675bbde8ede5face85cf3f81c52889b20f420011db440ef309f183230b9"
+      },
+      "state": "preparing",
+      "target_digest": "7715825159a9b3df0b4170d9e0565baf168a3c24bbf79439fc09ccbc0f9dc29a"
+    }
+  }
 }

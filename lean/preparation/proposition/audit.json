@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An endpoint of an actual edge has positive degree, so the denominator is positive on every summand.",
+      "clause": "index-definition",
+      "conclusion": "The resulting real value is the unscaled CDSO appearing just after equation one on page 109.",
+      "definitions": "The summand is the square root of the sum of squared degrees divided by the greater of the two endpoint degrees.",
+      "dependencies": "The square root and maximum are real-valued, and the endpoint swap preserves the summand.",
+      "hypotheses": "The local definition uses finite labels and decidable adjacency to present the graph edge set.",
+      "nonvacuity": "A graph in the stated connected class has edges because it has at least six vertices.",
+      "quantifiers": "The index is defined for each finite simple graph and sums once over every unordered edge of that graph.",
+      "scope_and_credit": "Section 1 of the five authors’ journal paper defines the index used in the CDSO branch of Conjecture 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph already acyclic has zero as a feasible cardinality. The conjecture ranges over ranks at least two.",
+      "clause": "cyclomatic-number",
+      "conclusion": "Equality with the fixed cyclomatic number is the class membership condition used in both graph hypotheses.",
+      "definitions": "A deletion is feasible when its edges belong to the graph and removing them leaves an acyclic graph.",
+      "dependencies": "The least feasible cardinality is represented by the natural-number infimum of the explicit set of deletion sizes.",
+      "hypotheses": "The same definition is applied to the candidate graph and to every competing graph.",
+      "nonvacuity": "Deletion of the entire edge set always yields an acyclic graph, so the feasible natural numbers have a least element.",
+      "quantifiers": "For each graph the infimum ranges over the cardinalities of all feasible deletions from its own edge set.",
+      "scope_and_credit": "The opening paragraph of Section 4 on printed page 115 supplies the edge deletion definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cyclomatic number two is permitted and equality at the order threshold is excluded, so the least possible order is six.",
+      "clause": "parameter-bounds",
+      "conclusion": "The degree conclusion is asserted for each maximizing graph at any pair of parameters within these bounds.",
+      "definitions": "Order counts vertices and the cyclomatic number is the minimum size of a deletion leaving an acyclic graph.",
+      "dependencies": "The lower bound on the cyclomatic number ensures that natural-number subtraction gives the ordinary nonnegative difference.",
+      "hypotheses": "The cyclomatic number is at least two and the order must strictly exceed five times one less than that number.",
+      "nonvacuity": "Order six and cyclomatic number two meet both inequalities and admit a connected six-cycle with two additional chords.",
+      "quantifiers": "The proposition ranges over every pair of natural numbers satisfying the bounds before it quantifies over graphs.",
+      "scope_and_credit": "Both bounds appear in Conjecture 4.2 on printed page 115 and apply to its CDSO and HSO branches.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order lower bound implies a nonempty vertex set, and connectivity has its standard undirected graph meaning.",
+      "clause": "connected-graph-class",
+      "conclusion": "Each isomorphism type in the mathematical class is represented by a labeled graph to which the target applies.",
+      "definitions": "The cardinality of the label set gives the order and a simple graph has unordered edges without loops or multiplicities.",
+      "dependencies": "Transport of a finite simple graph along a relabeling preserves connectivity, degrees, and feasible edge deletions.",
+      "hypotheses": "The candidate must be connected and have the same cyclomatic number used to define the comparison class.",
+      "nonvacuity": "A six-cycle with two distinct chords is one connected labeled graph at the smallest parameters admitted by the conjecture.",
+      "quantifiers": "The candidate graph ranges over every simple graph on the label set of the required order with the specified connectivity and cyclomatic number.",
+      "scope_and_credit": "The finite simple convention is on page 109. The connected fixed-order and fixed-cyclomatic-number class is in Conjecture 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict comparison retains ties, so any number of maximizing graphs can satisfy the premise.",
+      "clause": "maximization",
+      "conclusion": "The premise applies to each graph attaining the maximum and supplies the hypothesis for both degree conclusions.",
+      "definitions": "A maximum is expressed by the real CDSO value of every comparator being at most the candidate value.",
+      "dependencies": "Only the fixed class and the real order comparison of the unscaled CDSO values enter the maximality condition.",
+      "hypotheses": "Both graphs have the same finite label set and are connected with the same cyclomatic number.",
+      "nonvacuity": "On a fixed finite label set there are finitely many simple graphs. A nonempty class therefore attains a greatest index value.",
+      "quantifiers": "For each candidate graph, the premise compares it with every comparison graph satisfying connectivity and the fixed cyclomatic number.",
+      "scope_and_credit": "The word maximizing in Conjecture 4.2 is paired with CDSO. Its separately paired HSO branch concerns minimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witnesses may be the same vertex or have equal degrees. The source gives the same allowed set for both extrema.",
+      "clause": "degree-conjunction",
+      "conclusion": "Both extrema must belong to the set whose elements are two and three, with separate membership tests.",
+      "definitions": "Universal degree comparisons against all vertices characterize the two witnessed extrema on the finite label set.",
+      "dependencies": "Both conjuncts depend only on natural-number degrees and the order on those degrees.",
+      "hypotheses": "The claim applies to every maximizer in the connected class at the given order and cyclomatic number.",
+      "nonvacuity": "The order bound ensures vertices exist, and every finite nonempty degree set has attained extrema.",
+      "quantifiers": "Each maximizer must admit a vertex realizing the minimum degree and a vertex realizing the maximum degree.",
+      "scope_and_credit": "The five authors give both degree conditions in a single assertion within the CDSO branch of Conjecture 4.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8a2219d4deeed4fb23244363f964b30badbf8117075ffe07250910f99590f19",
+  "repository": "lean4human/L4H-20261211-011155-9236-ComplementaryDiminishedSomborMaximizerDegrees",
+  "reviewer_operation": "site-review-6PoyGD-nyZ6MoKi2d1IigVpG2jDyg97gTRDk1AWsdB0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 on journal page 109 fixes finite simple graphs and the unscaled CDSO sum, and Section 4 on page 115 defines the cyclomatic number by edge deletion. The CDSO maximization branch of Conjecture 4.2 is independently stated by the authors’ respective pairing and includes both degree extrema. The frozen question and Lean proposition quantify over every permitted order and cyclomatic number and every maximizing connected graph in that class, retain ties and the strict order bound, and require each extremum to be two or three. The cited original article supplies the exact question, definition conventions, scope and attribution.",
+  "source_digest": "96b24675bbde8ede5face85cf3f81c52889b20f420011db440ef309f183230b9",
+  "target_id": "proposition"
+}
